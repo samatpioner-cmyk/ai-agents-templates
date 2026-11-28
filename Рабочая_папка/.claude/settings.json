@@ -1,0 +1,24 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -X utf8 \"__WORK__/.claude/hooks/session_start_context.py\""
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -X utf8 \"__WORK__/.claude/hooks/pre_compact_checkpoint.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

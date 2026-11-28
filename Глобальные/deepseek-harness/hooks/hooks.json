@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": ".",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -X utf8 \"__HOME__/.dsh/hooks/protect_dsh.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

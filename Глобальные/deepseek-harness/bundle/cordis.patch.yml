@@ -1,0 +1,9 @@
+# Подключает мост хуков Codex с файлом ~/.dsh/hooks/hooks.json
+# (он запускает protect_dsh.py перед каждым вызовом инструмента).
+- insert:
+    - id: hooks-codex-protect
+      name: '@deepseek-ai/dsh-hooks-codex'
+      config:
+        configPath: __HOME__/.dsh/hooks/hooks.json
+        model: deepseek-v4.1-flash-1017
+        defaultTimeoutMs: 30000

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "yandex/deepseek-v4.1-flash",
+  "small_model": "yandex/aliceai-llm-flash",
+  "instructions": [
+    "__HOME__/.claude/CLAUDE.md",
+    "__WORK__/Обо_мне.md"
+  ],
+  "provider": {
+    "yandex": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Yandex AI Studio",
+      "options": {
+        "baseURL": "https://ai.api.cloud.yandex.net/v1",
+        "apiKey": "{env:YANDEX_API_KEY}",
+        "headers": {
+          "Authorization": "Api-Key {env:YANDEX_API_KEY}",
+          "OpenAI-Project": "{env:YANDEX_FOLDER_ID}"
+        }
+      },
+      "models": {
+        "deepseek-v4.1-flash": {
+          "id": "gpt://{env:YANDEX_FOLDER_ID}/deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash (Яндекс)",
+          "tool_call": true,
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          }
+        },
+        "qwen3.6-35b": {
+          "id": "gpt://{env:YANDEX_FOLDER_ID}/qwen3.6-35b-a3b",
+          "name": "Qwen3.6 35B (Яндекс)",
+          "tool_call": true,
+          "limit": {
+            "context": 262144,
+            "output": 16384
+          }
+        },
+        "aliceai-llm-flash": {
+          "id": "gpt://{env:YANDEX_FOLDER_ID}/aliceai-llm-flash",
+          "name": "Alice AI LLM Flash",
+          "tool_call": true,
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
+        }
+      }
+    },
+    "yandex-sub": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Yandex AI Studio — подписка Go",
+      "options": {
+        "baseURL": "https://apps.ai.api.cloud.yandex.net/v1",
+        "headers": {
+          "OpenAI-Project": "{env:YANDEX_FOLDER_ID}"
+        }
+      },
+      "models": {
+        "deepseek-v4.1-flash": {
+          "id": "gpt://{env:YANDEX_FOLDER_ID}/deepseek-v4.1-flash/latest",
+          "name": "DeepSeek V4.1 Flash (подписка)",
+          "tool_call": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "limit": {
+            "context": 512000,
+            "output": 32768
+          }
+        },
+        "aliceai-llm-flash": {
+          "id": "gpt://{env:YANDEX_FOLDER_ID}/aliceai-llm-flash/latest",
+          "name": "Alice AI LLM Flash (подписка)",
+          "tool_call": true,
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
+        },
+        "qwen3.6-35b": {
+          "id": "gpt://{env:YANDEX_FOLDER_ID}/qwen3.6-35b-a3b/latest",
+          "name": "Qwen3.6 35B (подписка)",
+          "tool_call": true,
+          "limit": {
+            "context": 262144,
+            "output": 16384
+          }
+        }
+      }
+    }
+  },
+  "permission": {
+    "edit": "allow",
+    "webfetch": "allow",
+    "bash": {
+      "*": "allow",
+      "rm *": "ask",
+      "del *": "ask",
+      "erase *": "ask",
+      "rd *": "ask",
+      "rmdir *": "ask",
+      "Remove-Item *": "ask",
+      "ri *": "ask",
+      "Clear-Content *": "ask",
+      "git rm *": "ask",
+      "git clean *": "ask",
+      "git push *": "ask",
+      "git reset --hard*": "ask"
+    },
+    "delete": "ask"
+  },
+  "autoupdate": false
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@local/dsh-protect-hooks",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Защита от удаления и от правки исходников: хук PreToolUse через мост dsh-hooks-codex",
+  "dependencies": {
+    "@deepseek-ai/dsh-hooks-codex": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-hook-protocol": "0.2.2-rc.5"
+  },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}
