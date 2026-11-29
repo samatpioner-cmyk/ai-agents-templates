@@ -29,10 +29,7 @@ EN = {
     "план-большой-задачи": "large-task-plan", "экономия-контекста": "context-economy",
     "запомнить-приём": "remember-technique", "ревизия-скиллов": "skill-review",
     "обработка-данных": "data-processing", "исследование-с-источниками": "source-backed-research",
-    "обзор-литературы": "literature-review", "написание-статьи": "academic-article",
-    "рецензия-статьи": "article-review", "голос-автора": "author-voice",
-    "маркетинг-курса": "course-marketing", "seo-курса": "course-seo",
-    "проверка-идеи": "idea-validation", "дизайн-направление": "design-direction",
+    "голос-автора": "author-voice", "проверка-идеи": "idea-validation", "дизайн-направление": "design-direction",
     "шлифовка-интерфейса": "ui-polish", "доступность-интерфейса": "ui-accessibility",
     "аудит-кнопок": "button-audit", "проверка-в-браузере": "browser-qa",
     "веб-слайды": "web-slides", "маним-видео": "manim-video", "демо-видео-игры": "game-demo-video",
@@ -201,9 +198,7 @@ def main():
         work = pathlib.Path(w) if w else default_work
     work = work.resolve()
 
-    P = PKG / "Скиллы"
-    teacher = ask("Установить скиллы для преподавателей (лекции, практикумы, пособия)?", False, auto)
-    groups = [P / "Универсальные"] + ([P / "Для преподавателей"] if teacher else [])
+    groups = [PKG / "Скиллы" / "Универсальные"]
     codex = ask("Установить для Codex?", (home / ".codex").exists(), auto)
     opencode = ask("Установить для OpenCode?", (home / ".config" / "opencode").exists(), auto)
     harness = ask("Установить для DeepSeek Harness?", (home / ".dsh").exists(), auto)

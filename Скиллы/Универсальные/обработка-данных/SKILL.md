@@ -5,7 +5,7 @@ description: Надёжная и экономная обработка боль�
 
 # Обработка больших разнородных данных
 
-Источник: приёмы из скиллов `regex-vs-llm-structured-text`, `data-throughput-accelerator`, `content-hash-cache-pattern` репозитория affaan-m/ECC (MIT), объединены и адаптированы под рабочую и научную аналитику.
+Источник: приёмы из скиллов `regex-vs-llm-structured-text`, `data-throughput-accelerator`, `content-hash-cache-pattern` репозитория affaan-m/ECC (MIT), объединены и адаптированы под рабочую аналитику.
 
 Главное: **данные обрабатывает скрипт, Claude смотрит только итог и сомнительное.** Так точнее и в десятки раз дешевле по токенам, чем читать файлы целиком.
 
