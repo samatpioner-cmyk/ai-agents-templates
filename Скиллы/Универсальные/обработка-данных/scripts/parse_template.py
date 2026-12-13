@@ -15,7 +15,7 @@ import sys
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-# Пример строки: "15.11.2026  Иванов Иван Иванович  12 500,00  Оплата за обучение дог. 123/2025"
+# Пример строки: "01.01.2025  Пример Клиент  1 000,00  Оплата доставки дог. 001"
 PATTERN = re.compile(
     r'(?P<date>\d{2}\.\d{2}\.\d{4})\s+'
     r'(?P<payer>[А-ЯЁ][а-яё\-]+(?:\s+[А-ЯЁ][а-яё\-]+){1,2})\s+'

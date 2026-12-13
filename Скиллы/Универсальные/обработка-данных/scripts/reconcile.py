@@ -2,10 +2,10 @@
 
 Использование из своего скрипта:
     from reconcile import Ledger
-    led = Ledger('Поступления 46 неделя')
+    led = Ledger('Продажи за месяц')
     led.source('Выгрузка 1С', rows=len(src), amount=sum_src)
-    led.output('ПОУ', rows=..., amount=...)
-    led.output('Общежития', rows=..., amount=...)
+    led.output('Магазин', rows=..., amount=...)
+    led.output('Доставка', rows=..., amount=...)
     led.output('Прочие', rows=..., amount=...)
     led.unresolved('Не найдено в базе договоров', rows=3, amount=...)   # явно отложенные
     led.report()    # печатает блок и возвращает True/False; код выхода — через led.exit()

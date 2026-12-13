@@ -145,7 +145,7 @@ async function selectOption(page, root, locator, value, label) {
   return true;
 }
 
-/** Провести курсором по ключевым элементам (обзор экрана, таблица результатов). */
+/** Провести курсором по ключевым элементам (обзор экрана, сводка). */
 async function panElements(page, root, selector, maxCount = 6) {
   const els = await root.locator(selector).all();
   for (let i = 0; i < Math.min(els.length, maxCount); i++) {
